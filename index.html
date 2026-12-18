@@ -870,13 +870,27 @@
       margin-bottom: 10px;
     }
 
+    .welcome-text {
+      text-wrap: balance;
+    }
+
     .welcome-en {
       display: block;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       line-height: 1.65;
       color: var(--ink-muted);
-      margin-top: 12px;
+      margin-top: 14px;
+      text-wrap: balance;
+    }
+
+    .welcome-en-p {
+      display: block;
+      text-wrap: balance;
+    }
+
+    .welcome-en-p + .welcome-en-p {
+      margin-top: 6px;
     }
 
     /* Footer */
@@ -1100,8 +1114,8 @@
         與我們一同見證並分享這份重要時刻的喜悅。<br />
         請抽空填寫下方回覆表單，以便我們為您安排座位及餐飲，謝謝！
         <span class="welcome-en">
-          We warmly invite you to celebrate our wedding day with us.<br />
-          Kindly RSVP below so we can prepare seating and dining arrangements.
+          <span class="welcome-en-p">We warmly invite you to celebrate our wedding&nbsp;day with&nbsp;us.</span>
+          <span class="welcome-en-p">Kindly RSVP below so we can prepare seating and dining&nbsp;arrangements.</span>
         </span>
       </p>
 
