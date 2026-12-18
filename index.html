@@ -642,6 +642,7 @@
     }
 
     .form-notice {
+      text-wrap: balance;
       font-size: 0.82rem;
       color: var(--ink-muted);
       text-align: center;
@@ -699,8 +700,18 @@
     .success-card p {
       color: var(--ink-muted);
       font-size: 0.95rem;
+      line-height: 1.75;
       max-width: 440px;
       margin: 0 auto 24px;
+      text-wrap: balance;
+    }
+
+    .success-msg-en {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      opacity: 0.88;
+      text-wrap: balance;
     }
 
     .summary-box {
@@ -1320,8 +1331,9 @@
         <div class="success-icon">✓</div>
         <h3>已收到您的回覆！<br /><span style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-dark);font-weight:400;">Thank you for your RSVP!</span></h3>
         <p id="successMessage">
-          非常感謝您的回覆，我們期待於 2027 年 3 月 6 日與您相見（結婚典禮 15:00 · 晚宴 19:00 恭候）。<br />
-          <span style="display:inline-block;margin-top:6px;opacity:0.88;">We look forward to celebrating with you on 6 March 2027!</span>
+          非常感謝您的回覆，<br />
+          我們期待於&nbsp;2027年3月6日&nbsp;與您相見。
+          <span class="success-msg-en">We look forward to celebrating with&nbsp;you on&nbsp;6&nbsp;March&nbsp;2027!</span>
         </p>
         <div class="summary-box" id="summaryBox"></div>
         <p class="form-notice" style="margin-top: 0;">
@@ -1506,8 +1518,13 @@
           });
 
           if (!isAttending) {
-            successMessage.textContent =
-              "感謝您的回覆！雖然當天未能相聚，仍非常感謝您的心意與祝福。 / Thank you for letting us know. We will miss having you there!"
+            successMessage.innerHTML =
+              '感謝您的回覆！<br />' +
+              '雖然當天未能相聚，仍非常感謝您的心意與祝福。' +
+              '<span class="success-msg-en">' +
+              'Thank you for letting us&nbsp;know.<br />' +
+              'We will miss having you&nbsp;there!' +
+              '</span>';
           }
 
           summaryBox.innerHTML = "";
